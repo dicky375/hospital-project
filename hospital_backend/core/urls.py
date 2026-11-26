@@ -10,12 +10,12 @@ from .views import (
 
 
 router = DefaultRouter()
-router.register(r'patients', PatientViewSet)
-router.register(r'doctors', DoctorViewSet)
-router.register(r'appointments', AppointmentViewSet)
+router.register(r'patients', PatientViewSet, basename='patient')
+router.register(r'doctors', DoctorViewSet, basename='doctor')
+router.register(r'appointments', AppointmentViewSet, basename='appointment')
 
 urlpatterns = [
-    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),   # login
-    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),  # refresh
+    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('', include(router.urls)),
 ]
