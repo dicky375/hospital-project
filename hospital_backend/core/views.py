@@ -1,3 +1,8 @@
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+
 from rest_framework import viewsets
 from .models import Patient, Doctor, Appointment
 from .serializers import PatientSerializer, DoctorSerializer, AppointmentSerializer
@@ -84,3 +89,15 @@ class AppointmentViewSet(viewsets.ModelViewSet):
                 return Appointment.objects.none()
 
         return Appointment.objects.none()
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def me(request):
+    """Return the current user's info."""
+    user = request.user
+    return Response({
+        'id': user.id,
+        'username': user.username,
+        'is_staff': user.is_staff,
+        'groups': list(user.groups.values_list('name', flat=True)),
+    })

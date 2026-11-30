@@ -1,31 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Dashboard</title>
+  <meta charset="UTF-8">
+  <title>🏥 Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>🏥 Dashboard</h1>
-      <p class="subtitle">Welcome back!</p>
+  <div class="topbar">
+    <div>
+      <h1 style="display: inline;">🏥 Hospital</h1>
+      <span id="role-badge" class="badge">Loading...</span>
+    </div>
+    <div>
+      <span id="welcome" style="margin-right: 12px; font-weight: 500;"></span>
+      <button class="btn-secondary" onclick="logout()">Log Out</button>
+    </div>
+  </div>
 
-      <div style="text-align: center; margin: 20px 0; padding: 20px; background: #f0f4ff; border-radius: 8px;">
-        <p style="color: #666; font-size: 14px;">Logged in as</p>
-        <p id="username-display" style="font-size: 20px; font-weight: 700; color: #667eea; margin-top: 4px;"></p>
+  <div class="dashboard">
+    <div id="loading">
+      <p style="text-align: center; padding: 40px; color: #666;">Loading your dashboard...</p>
+    </div>
+
+    <div id="content" class="hidden">
+      <!-- Stats cards -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="number" id="stat-patients">—</div>
+          <div class="label">Patients</div>
+        </div>
+        <div class="stat-card">
+          <div class="number" id="stat-doctors">—</div>
+          <div class="label">Doctors</div>
+        </div>
+        <div class="stat-card">
+          <div class="number" id="stat-appointments">—</div>
+          <div class="label">Appointments</div>
+        </div>
       </div>
 
-      <button class="btn-primary" onclick="logout()">Log Out</button>
+      <!-- Recent appointments -->
+      <div class="panel">
+        <h2>📅 Recent Appointments</h2>
+        <div id="appointments-list"></div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="panel">
+        <h2>🔗 Quick Links</h2>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="patients.html" class="btn-secondary" style="text-decoration: none; display: inline-block;">View Patients</a>
+          <a href="appointments.html" class="btn-secondary" style="text-decoration: none; display: inline-block;">View Appointments</a>
+        </div>
+      </div>
     </div>
   </div>
 
   <script src="js/auth.js"></script>
-  <script>
-    // This page requires login
-    requireAuth();
-
-    // Show username
-    document.getElementById('username-display').textContent = getUsername();
-  </script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
