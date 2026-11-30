@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏥 Hospital Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🏥 Hospital System</h1>
+      <p class="subtitle">Sign in to continue</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="e.g. patient1" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-primary">Log In</button>
+        <p id="error" class="error hidden"></p>
+      </form>
+
+      <div class="test-users">
+        <p><strong>Test users:</strong></p>
+        <p>👑 dicky / dan543ab (admin)</p>
+        <p>🧑‍💼 nurse / nurse12345 (receptionist)</p>
+        <p>👤 patient1 / pass12345 (patient)</p>
+        <p>👨‍⚕️ doctor1 / pass12345 (doctor)</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

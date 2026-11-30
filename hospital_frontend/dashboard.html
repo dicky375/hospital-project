@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🎉 Logged in!</h1>
+      <p class="subtitle">Dashboard coming next lesson</p>
+      <p id="whoami" style="text-align:center; margin: 20px 0;"></p>
+      <button class="btn-primary" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    requireAuth();
+    document.getElementById('whoami').textContent =
+      'You are: ' + localStorage.getItem('username');
+  </script>
+</body>
+</html>

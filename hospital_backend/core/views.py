@@ -12,6 +12,12 @@ class PatientViewSet(viewsets.ModelViewSet):
     serializer_class = PatientSerializer
     permission_classes = [IsReceptionistOrAdmin]
 
+    # 👇 What can be searched (text fields)
+    search_fields = ['name', 'phone']
+
+    # 👇 What can be used for ordering
+    ordering_fields = ['name', 'age', 'created_at']
+
     def get_queryset(self):
         user = self.request.user
         qs = Patient.objects.all()
@@ -39,6 +45,9 @@ class DoctorViewSet(viewsets.ModelViewSet):
     serializer_class = DoctorSerializer
     permission_classes = [IsDoctorOrAdmin]
 
+    search_fields = ['name', 'specialty']
+    ordering_fields = ['name', 'specialty']
+
     def get_queryset(self):
         return Doctor.objects.all()
 
@@ -46,6 +55,9 @@ class DoctorViewSet(viewsets.ModelViewSet):
 class AppointmentViewSet(viewsets.ModelViewSet):
     serializer_class = AppointmentSerializer
     permission_classes = [IsReceptionistOrAdmin]
+
+    search_fields = ['reason']
+    ordering_fields = ['date', 'reason']
 
     def get_queryset(self):
         user = self.request.user
