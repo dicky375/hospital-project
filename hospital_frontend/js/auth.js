@@ -1,15 +1,54 @@
-// ⚠️ CHANGE THIS when deploying to production!
+// ============================================================
+// API Configuration
+// ============================================================
 const API_URL = 'http://127.0.0.1:8000/api';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Already logged in? Go to dashboard
-  if (localStorage.getItem('jwt')) {
-    window.location.href = 'dashboard.html';
-    return;
-  }
+// ============================================================
+// AUTH HELPERS (safe to call from any page)
+// ============================================================
+function getToken() {
+  return localStorage.getItem('jwt');
+}
 
-  const form = document.getElementById('loginForm');
-  form.addEventListener('submit', handleLogin);
+function getUsername() {
+  return localStorage.getItem('username');
+}
+
+function isLoggedIn() {
+  return !!getToken();
+}
+
+function logout() {
+  localStorage.clear();
+  window.location.href = 'index.html';
+}
+
+// Redirect to login if NOT logged in — use on PROTECTED pages
+function requireAuth() {
+  if (!isLoggedIn()) {
+    window.location.href = 'index.html';
+    throw new Error('Not logged in');
+  }
+}
+
+// Redirect to dashboard if ALREADY logged in — use on LOGIN page
+function redirectIfLoggedIn() {
+  if (isLoggedIn()) {
+    window.location.href = 'dashboard.html';
+  }
+}
+
+// ============================================================
+// LOGIN FORM HANDLER (only runs if login form exists on page)
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('loginForm');
+
+  if (loginForm) {
+    // We're on the login page
+    redirectIfLoggedIn();
+    loginForm.addEventListener('submit', handleLogin);
+  }
 });
 
 async function handleLogin(e) {
@@ -37,16 +76,13 @@ async function handleLogin(e) {
 
     const data = await response.json();
 
-    // Save both tokens
     localStorage.setItem('jwt', data.access);
     localStorage.setItem('refresh', data.refresh);
-
-    // Decode JWT to get user id (no server call needed)
-    const payload = JSON.parse(atob(data.access.split('.')[1]));
-    localStorage.setItem('userId', payload.user_id);
     localStorage.setItem('username', username);
 
-    // Go to dashboard
+    const payload = JSON.parse(atob(data.access.split('.')[1]));
+    localStorage.setItem('userId', payload.user_id);
+
     window.location.href = 'dashboard.html';
 
   } catch (err) {
@@ -55,19 +91,4 @@ async function handleLogin(e) {
     btn.disabled = false;
     btn.textContent = 'Log In';
   }
-}
-
-// Global helpers used by other pages
-function logout() {
-  localStorage.clear();
-  window.location.href = 'index.html';
-}
-
-function requireAuth() {
-  const token = localStorage.getItem('jwt');
-  if (!token) {
-    window.location.href = 'index.html';
-    throw new Error('Not logged in');
-  }
-  return token;
 }
