@@ -7,17 +7,25 @@
 <body>
   <div class="container">
     <div class="card">
-      <h1>🎉 Logged in!</h1>
-      <p class="subtitle">Dashboard coming next lesson</p>
-      <p id="whoami" style="text-align:center; margin: 20px 0;"></p>
-      <button class="btn-primary" onclick="logout()">Log Out</button>
+      <h1>🔍 Debug Dashboard</h1>
+      <p id="info" style="margin: 20px 0; font-family: monospace; font-size: 13px;"></p>
+      <button class="btn-primary" onclick="logout()" style="margin-top: 20px;">Log Out</button>
     </div>
   </div>
+
   <script src="js/auth.js"></script>
   <script>
-    requireAuth();
-    document.getElementById('whoami').textContent =
-      'You are: ' + localStorage.getItem('username');
+    // Show what's in localStorage
+    const info = document.getElementById('info');
+    const token = localStorage.getItem('jwt');
+    const username = localStorage.getItem('username');
+
+    info.innerHTML = `
+      <strong>JWT:</strong> ${token ? token.substring(0, 20) + '...' : '❌ MISSING'}<br><br>
+      <strong>Username:</strong> ${username || '❌ MISSING'}<br><br>
+      <strong>Full localStorage:</strong><br>
+      <pre style="text-align:left; background:#f5f5f5; padding:10px; border-radius:5px; font-size:11px; overflow:auto;">${JSON.stringify(localStorage, null, 2)}</pre>
+    `;
   </script>
 </body>
 </html>
