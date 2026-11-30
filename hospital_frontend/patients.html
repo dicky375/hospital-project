@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🏥 Patients</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <a href="dashboard.html" style="text-decoration: none; color: #667eea;">← Dashboard</a>
+      <h1 style="display: inline; margin-left: 12px;">Patients</h1>
+      <span id="count-badge" class="badge">—</span>
+    </div>
+    <div>
+      <button id="add-btn" class="btn-primary" style="width: auto; padding: 8px 16px; display: none;" onclick="addPatient()">
+        + Add Patient
+      </button>
+      <button class="btn-secondary" onclick="logout()" style="margin-left: 8px;">Log Out</button>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <div class="panel">
+      <!-- Search + sort controls -->
+      <div class="toolbar">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="🔍 Search by name or phone..."
+        >
+        <select id="sort-select" class="search-input" style="max-width: 200px;">
+          <option value="name">Sort: Name (A-Z)</option>
+          <option value="-name">Sort: Name (Z-A)</option>
+          <option value="age">Sort: Age (young → old)</option>
+          <option value="-age">Sort: Age (old → young)</option>
+          <option value="-created_at">Sort: Newest first</option>
+          <option value="created_at">Sort: Oldest first</option>
+        </select>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loading">
+        <p style="text-align: center; padding: 40px; color: #666;">Loading patients...</p>
+      </div>
+
+      <!-- Table -->
+      <div id="table-container" class="hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Phone</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patients-tbody">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty" class="hidden">
+        <p class="empty">No patients found.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/patients.js"></script>
+</body>
+</html>
