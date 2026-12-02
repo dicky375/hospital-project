@@ -1,7 +1,7 @@
 // ============================================================
 // API Configuration
 // ============================================================
-const API_URL = 'http://127.0.0.1:8000/api';
+const API_URL = 'https://hospital-api-efif.onrender.com/api';
 
 // ============================================================
 // AUTH HELPERS (safe to call from any page)
