@@ -1,5 +1,5 @@
 const API = {
-  baseUrl: 'http://127.0.0.1:8000/api',
+  baseUrl: 'https://hospital-api-efif.onrender.com/api',
 
   token() {
     return localStorage.getItem('jwt');
